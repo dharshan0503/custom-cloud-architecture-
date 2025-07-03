@@ -1,0 +1,46 @@
+{
+    "example user": {
+        "username": "example user",
+        "password": "$2b$12$nDlQA5w.tRFVCJCX8XtZ1u5HKKm.bp6C2iqbqM.6NTTlbpfpL8qTi"
+    },
+    "dharshan11": {
+        "username": "dharshan11",
+        "password": "$2b$12$WNJuqvhpqfNym6ptPj1iKOX9JWumwKLMlWaD4bQ7L2gDZqws5mkLK"
+    },
+    "dharshan111": {
+        "username": "dharshan111",
+        "password": "$2b$12$7tNwTbicydUd85frn8/IvOEmtwpFXusVSoAGn17KEvwstY0n/TAi2"
+    },
+    "3333": {
+        "username": "3333",
+        "password": "$2b$12$3q3rU0KUd21BJ/iSsY0Rf.W/b813/cxrz9q7lDixRf8rTRn2Kzi6S"
+    },
+    "bjbj": {
+        "username": "bjbj",
+        "password": "$2b$12$XipC/AigjXB9doeBGwaotucQl8/4cLJu7o/EG7Ngn3bH0Nqhl/.G2"
+    },
+    "Dharshan": {
+        "username": "Dharshan",
+        "password": "$2b$12$NM.NtCWXpSwNUREksfVOKurXVty2tV1fpU2Iz6efGoAfpxibbpQja"
+    },
+    "Sandhar12@": {
+        "username": "Sandhar12@",
+        "password": "$2b$12$WGp3v4U/16LOkEKUYMjwuuEqNBoyklQOC45q0ZwGcpLGajJlZuj7y"
+    },
+    "dharshansanjana": {
+        "username": "dharshansanjana",
+        "password": "$2b$12$RxsCrnxV7IYyt7Ji89VseOxAWYG4Lj5c6LRic.QzVKGJ/0NbF5Z2C"
+    },
+    "dharshan12@": {
+        "username": "dharshan12@",
+        "password": "$2b$12$qaU7GzUmwFRHU.2keGr0OuEu5xwmb43KC1.59GrgUU1LBdbAXRfei"
+    },
+    "Karthi": {
+        "username": "Karthi",
+        "password": "$2b$12$0/Jfx3RIU3Ic5rGDmI7MBeXLngpJEdeqoAx6cBT93ZjSgZXjYLdnS"
+    },
+    "karthi": {
+        "username": "karthi",
+        "password": "$2b$12$BigO2eSuj9OLoH2fmpIN6urhhuxVGbJCkGvOvMSSXCDAgZ0hmWtAm"
+    }
+}
