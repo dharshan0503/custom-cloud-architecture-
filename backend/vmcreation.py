@@ -1,9 +1,11 @@
 import os
 import shutil
 import subprocess
+import time
+import re
 from fastapi import FastAPI, UploadFile, File, Form, Query, HTTPException
 
-from storage_manager import upload_file, list_files, delete_file  # Make sure this exists
+from storage_manager import upload_file, list_files, delete_file  # Ensure this exists
 
 app = FastAPI()
 
@@ -34,14 +36,18 @@ def delete_vm(username: str):
 
 @app.post("/start-vm")
 def start_vm(username: str):
-    user_vm_path = os.path.join(USER_VM_DIR, f"{username}_vm.utm")
+    # Sanitize username to prevent path injection
+    safe_username = re.sub(r'[^a-zA-Z0-9_-]', '_', username)
+    user_vm_path = os.path.abspath(os.path.join(USER_VM_DIR, f"{safe_username}_vm.utm"))
+
     if not os.path.exists(user_vm_path):
         raise HTTPException(status_code=404, detail="VM not found.")
-            print("Trying to open VM at path:", user_vm_path)  # 👈 Debug line
 
     try:
+        print(f"Opening VM at: {user_vm_path}")
         subprocess.Popen(["open", user_vm_path])
-        return {"message": f"VM for {username} started."}
+        time.sleep(3)  # Give UTM time to register the VM
+        return {"message": f"VM for {username} started and UTM should now recognize it."}
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to start VM: {str(e)}")
 
@@ -68,26 +74,3 @@ def delete_file_api(
 ):
     result = delete_file(username, filename)
     return {"message": result}
-
-@app.post("/start-vm")
-def start_vm(username: str):
-    import time
-    import re
-
-    # Sanitize username
-    safe_username = re.sub(r'[^a-zA-Z0-9_-]', '_', username)
-    user_vm_path = os.path.abspath(os.path.join(USER_VM_DIR, f"{safe_username}_vm.utm"))
-
-    if not os.path.exists(user_vm_path):
-        raise HTTPException(status_code=404, detail="VM not found.")
-
-    try:
-        print(f"Opening VM at: {user_vm_path}")
-        subprocess.Popen(["open", user_vm_path])
-        
-        # Wait for 2–3 seconds to let UTM register the VM properly
-        time.sleep(3)
-
-        return {"message": f"VM for {username} started and UTM should now recognize it."}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Failed to start VM: {str(e)}")

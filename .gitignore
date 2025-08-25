@@ -1,11 +1,20 @@
-.env
-node_modules/
+# Python cache
 __pycache__/
 *.pyc
-*.log
-*.utm/
-*.iso
-.vscode/
-build/
-dist/
 
+# Virtual environment
+fastapi-env/
+.venv/
+.env
+
+# Node (if frontend has npm/yarn)
+node_modules/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+
+# Mac system files
+.DS_Store
